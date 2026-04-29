@@ -7,27 +7,20 @@ void processInput(GLFWwindow* window);
 
 const char* vertexShaderSource = "#version 330 core\n"
 "layout (location = 0) in vec3 aPos;\n"
-"layout (location = 1) in vec3 aCol;\n"
-"out vec3 colour;\n"
 "void main()\n"
 "{\n"
-"	colour = aCol;\n"
 "	gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
 "}\0";
 
 const char* fragmentShaderSource = "#version 330 core\n"
-"in vec3 colour;\n"
 "out vec4 FragColor;\n"
 "void main()\n"
 "{\n"
-"	FragColor = vec4(colour, 1.0);\n"
-// "	FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+"	FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
 "}\0";
 
 
 int main() {
-
-
 
 	glfwInit();
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -95,56 +88,42 @@ int main() {
 	glDeleteShader(vertexShader);
 	glDeleteShader(fragmentShader);
 
-	float vertices[] = {
+	float triangle_vert_0[] = {
 		0.25f, 0.25f, 0.0f,
 		-0.25f, -0.25f, 0.0f,
+		0.25f, -0.25f, 0.0f,
+	};
+
+	float triangle_vert_1[] = {
 		0.25f, -0.25f, 0.0f,
 		0.75f, 0.25f, 0.0f,
 		0.75f, -0.25f, 0.0f
 	};
 
-
-
-	float colours[] = {
-		1.0f, 0.0f, 0.0f,
-		0.0f, 1.0f, 0.0f,
-		0.0f, 0.0f, 1.0f,
-		1.0f, 1.0f, 1.0f
-	};
-
-
-	unsigned int indices[] = {
-		0, 1, 2,
-		3, 2, 4
-	};
-
-	unsigned int VAO, VBO, EBO, colours_vbo;
-
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &EBO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &colours_vbo);
 	
+	std::array<unsigned int, 2>VAOs{};
+	std::array<unsigned int, 2>VBOs{};
 
-	glBindVertexArray(VAO);
 
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+	glGenVertexArrays(VAOs.size(), VAOs.data());
+	glGenBuffers(VBOs.size(), VBOs.data());
+
+
+	glBindVertexArray(VAOs.at(0));
+	glBindBuffer(GL_ARRAY_BUFFER, VBOs.at(0));
+	glBufferData(GL_ARRAY_BUFFER, sizeof(triangle_vert_0), triangle_vert_0, GL_STATIC_DRAW);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-
-	glBindBuffer(GL_ARRAY_BUFFER, colours_vbo);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(colours), colours, GL_STATIC_DRAW);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-	
 	glEnableVertexAttribArray(0);
-	glEnableVertexAttribArray(1);
-
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	
+	glBindVertexArray(0);
+
+
+	glBindVertexArray(VAOs.at(1));
+	glBindBuffer(GL_ARRAY_BUFFER, VBOs.at(1));
+	glBufferData(GL_ARRAY_BUFFER, sizeof(triangle_vert_1), triangle_vert_1, GL_STATIC_DRAW);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
 	// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // for wireframe drawing
 
@@ -156,18 +135,22 @@ int main() {
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		glUseProgram(shaderProgram);
-		glBindVertexArray(VAO);
+		glBindVertexArray(VAOs[0]);
 		
-		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+
+
+		glBindVertexArray(VAOs[1]);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+
 		// glBindVertexArray(0);
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
 
-	glDeleteVertexArrays(1, &VAO);
-	glDeleteBuffers(1, &VBO);
-	glDeleteBuffers(1, &EBO);
+	glDeleteVertexArrays(VAOs.size(), VAOs.data());
+	glDeleteBuffers(VBOs.size(), VBOs.data());
 	glDeleteProgram(shaderProgram);
 
 	glfwTerminate();
