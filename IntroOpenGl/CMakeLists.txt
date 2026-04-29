@@ -17,6 +17,7 @@ find_package(glm CONFIG REQUIRED)
 find_package(Stb REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(GLUT REQUIRED)
+find_package(glad CONFIG REQUIRED)
 
 
 target_link_libraries(IntroOpenGl PRIVATE
@@ -24,5 +25,6 @@ target_link_libraries(IntroOpenGl PRIVATE
     glm::glm
     OpenGL::GL
     GLUT::GLUT
+    glad::glad
 )
 

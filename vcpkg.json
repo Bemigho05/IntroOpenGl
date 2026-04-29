@@ -4,6 +4,7 @@
     "glm",
     "stb",
     "opengl",
-    "freeglut"
+    "freeglut",
+    "glad"
   ]
 }
