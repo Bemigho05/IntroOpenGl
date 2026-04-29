@@ -96,10 +96,11 @@ int main() {
 	glDeleteShader(fragmentShader);
 
 	float vertices[] = {
-		0.5f, 0.5, 0.0f,
-		0.5, -0.5f, 0.0f,
-		-0.5f, -0.5f, 0.0f,
-		-0.5f, 0.5f, 0.0f
+		0.25f, 0.25f, 0.0f,
+		-0.25f, -0.25f, 0.0f,
+		0.25f, -0.25f, 0.0f,
+		0.75f, 0.25f, 0.0f,
+		0.75f, -0.25f, 0.0f
 	};
 
 
@@ -113,8 +114,8 @@ int main() {
 
 
 	unsigned int indices[] = {
-		0, 1, 3,
-		1, 2, 3
+		0, 1, 2,
+		3, 2, 4
 	};
 
 	unsigned int VAO, VBO, EBO, colours_vbo;
